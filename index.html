@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Soal Pilihan Ganda Pramuka Level 2 - Slideshow Otomatis</title>
+  <style>
+    :root{
+      --brand:#8a2be2; /* ungu sesuai permintaan */
+      --bg:#f4f4f9;
+      --fg:#333;
+      --card:#fff;
+      --muted:#999;
+      --border:#e3e3ec;
+    }
+    *{box-sizing:border-box}
+    body{font-family: Arial, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Ubuntu, 'Noto Sans', sans-serif; background:var(--bg); color:var(--fg); margin:0}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(6px);
+      background:linear-gradient(0deg,rgba(244,244,249,.75),rgba(244,244,249,.95));
+      border-bottom:1px solid var(--border);
+    }
+    .toolbar{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.75rem 1rem}
+    .toolbar h1{font-size:1rem; margin:0; color:var(--brand); font-weight:700}
+    .spacer{flex:1}
+    button, select, input[type="number"]{
+      appearance:none; border:1px solid var(--border); background:#fff; color:#222; border-radius:10px; padding:.5rem .75rem; font-size:.9rem; line-height:1; box-shadow:0 1px 2px rgba(0,0,0,.04);
+    }
+    button{cursor:pointer}
+    button.primary{background:var(--brand); color:#fff; border-color:transparent}
+    button.ghost{background:transparent}
+    button:disabled{opacity:.5; cursor:not-allowed}
+    label{font-size:.8rem; color:#555}
+
+    .progress-wrap{padding:.25rem 1rem 1rem}
+    .progress-bar{height:8px; width:100%; background:#eaeaf3; border-radius:999px; overflow:hidden}
+    .progress{height:100%; width:0%; background:var(--brand); transition:width .25s linear}
+    .timers{display:flex; justify-content:space-between; font-size:.8rem; color:#555; margin-top:.35rem}
+
+    main{padding:20px}
+    .slide{background:var(--card); border:1px solid #ddd; border-radius:12px; padding:28px; box-shadow:0 6px 16px rgba(0,0,0,.06); margin:0 auto 20px; max-width:1100px; display:none}
+    .slide.active{display:block}
+    h2{color:var(--brand); border-bottom:2px solid var(--brand); padding-bottom:10px; margin-top:0}
+    .grid-container{display:grid; grid-template-columns:1fr 1fr; gap:30px}
+    .question{margin-bottom:22px; padding-right:12px}
+    .question strong{color:#444}
+    .options{list-style-type: upper-alpha; padding-left: 20px;}
+    .options li{margin-bottom:6px}
+    .slide-footer{text-align:right; color:var(--muted); font-size:.9em; margin-top:10px}
+
+    footer{position:sticky; bottom:0; z-index:40; background:linear-gradient(180deg,rgba(244,244,249,.85),rgba(244,244,249,.98)); border-top:1px solid var(--border)}
+    .foot{display:flex; align-items:center; justify-content:center; gap:.75rem; padding:.6rem 1rem; font-size:.9rem; color:#666}
+
+    /* responsif */
+    @media (max-width:900px){
+      .grid-container{grid-template-columns:1fr}
+      .toolbar{gap:.4rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="toolbar" role="region" aria-label="Kontrol slideshow">
+      <h1>100 Soal Pramuka (Level Sulit)</h1>
+      <div class="spacer"></div>
+      <button id="prevBtn" title="Sebelumnya">⟨ Sebelumnya</button>
+      <button id="playPauseBtn" class="primary" title="Jeda / Putar">⏸ Jeda</button>
+      <button id="nextBtn" title="Selanjutnya">Selanjutnya ⟩</button>
+      <label for="slideSelect">Slide:</label>
+      <select id="slideSelect" title="Lompat ke slide"></select>
+      <label for="durationInput">Durasi/slide (detik):</label>
+      <input id="durationInput" type="number" min="10" step="5" value="120" style="width:90px" />
+      <button id="resetTimerBtn" class="ghost" title="Ulangi hitung mundur slide ini">↻ Reset</button>
+      <label><input type="checkbox" id="loopToggle" checked /> Loop</label>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" aria-hidden="true"><div id="progress" class="progress"></div></div>
+      <div class="timers"><span id="statusText">Slide 1/10</span><span id="countdown">02:00</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======= KONTEN SLIDE DARI PENGGUNA (100 SOAL / 10 SLIDE) ======= -->
+
+    <h1 style="text-align: center; color: var(--brand);">100 SOAL PILIHAN GANDA PRAMUKA</h1>
+
+    <!-- SLIDE 1 -->
+   <div class="slide">
+        <h2>📝 SLIDE 1 (Soal 1 - 10)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>1. Apa nama lengkap dari Bapak Pandu Sedunia?</strong>
+                    <ol class="options">
+                        <li>A. Lord Baden Powell Of Gilwell.</li>
+                        <li>B. Robert Stephenson Smyth Baden-Powell.</li>
+                        <li>C. Steevie Robert Baden-Powell.</li>
+                        <li>D. Robert Baden-Powell Of London.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>2. Dalam Kiasan Dasar, peristiwa yang melandasi istilah PENGGALANG adalah...</strong>
+                    <ol class="options">
+                        <li>A. Kebangkitan Nasional 20 Mei 1908.</li>
+                        <li>B. Sumpah Pemuda 28 Oktober 1928.</li>
+                        <li>C. Proklamasi 17 Agustus 1945.</li>
+                        <li>D. Kongres SIAP 1928.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>3. Keppres No. 238/61 tentang Gerakan Pramuka ditandatangani saat Presiden Soekarno sedang berkunjung ke negara...</strong>
+                    <ol class="options">
+                        <li>A. Amerika Serikat.</li>
+                        <li>B. Jepang.</li>
+                        <li>C. Belanda.</li>
+                        <li>D. Inggris.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>4. Jabatan yang diemban oleh R. Soenardjo Atmodipoerwo, pencipta Lambang Gerakan Pramuka, adalah sebagai...</strong>
+                    <ol class="options">
+                        <li>A. Guru besar Geometri.</li>
+                        <li>B. Pegawai tinggi Departemen Pertanian.</li>
+                        <li>C. Menteri Pendidikan.</li>
+                        <li>D. Komandan Royal Military Academy.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>5. Raja Kutai yang merupakan keturunan pertama dari Maharaja Kudungga adalah...</strong>
+                    <ol class="options">
+                        <li>A. Maharaja Mulawarman.</li>
+                        <li>B. Maharaja Marawijaya Warman.</li>
+                        <li>C. Maharaja Aswawarman.</li>
+                        <li>D. Maharaja Tungga Warman.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>6. Perbedaan Trisatya antara Penggalang dan Penegak menunjukkan bahwa Penegak sudah mencapai tingkat...</strong>
+                    <ol class="options">
+                        <li>A. Lebih patuh.</li>
+                        <li>B. Lebih berani.</li>
+                        <li>C. Lebih mandiri dalam aksi membangun masyarakat.</li>
+                        <li>D. Lebih mengutamakan keluarga.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>7. Tanda Kecakapan Khusus (TKK) dengan warna bingkai merah diperuntukkan bagi golongan...</strong>
+                    <ol class="options">
+                        <li>A. Siaga.</li>
+                        <li>B. Penggalang.</li>
+                        <li>C. Penegak.</li>
+                        <li>D. Pandega.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>8. Kepanduan yang bersifat *Universal* mengandung arti bahwa kepramukaan...</strong>
+                    <ol class="options">
+                        <li>A. Harus menyesuaikan dengan kebutuhan masing-masing negara.</li>
+                        <li>B. Berlaku untuk siapa saja.</li>
+                        <li>C. Mengembangkan rasa persaudaraan antar sesama.</li>
+                        <li>D. Tidak membedakan suku, ras, golongan, dan agama.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>9. Saka yang bergerak di Bidang Keudaraan adalah...</strong>
+                    <ol class="options">
+                        <li>A. Saka Bahari.</li>
+                        <li>B. Saka Bakti Husada.</li>
+                        <li>C. Saka Dirgantara.</li>
+                        <li>D. Saka Wirakartika.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>10. Tipe kepemimpinan *Paternalitis* atau Kebapakan paling dekat dengan tipe kepemimpinan...</strong>
+                    <ol class="options">
+                        <li>A. Otoriter, karena mendominasi.</li>
+                        <li>B. Demokratis, karena memberi kesempatan berpendapat.</li>
+                        <li>C. Pribadi, karena fokus pada sosok pemimpin.</li>
+                        <li>D. Non Pribadi, karena mengutamakan sistem.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 2 (Soal 11 - 20)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>11. Jambore Dunia I diselenggarakan di Olimpia, London. Baden-Powell dianugerahi gelar *Lord Baden-Powell Of Gilwell* dengan julukan Baron oleh...</strong>
+                    <ol class="options">
+                        <li>A. Raja Dinuzulu.</li>
+                        <li>B. Raja George V.</li>
+                        <li>C. William T. Smyth.</li>
+                        <li>D. Raja Inggris saat itu.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>12. Nama kecil Baden-Powell yang paling sering digunakan ibunya, Miss Henrietta Grace Smyth, untuk memanggilnya adalah...</strong>
+                    <ol class="options">
+                        <li>A. Robert.</li>
+                        <li>B. Ste.</li>
+                        <li>C. Stephe.</li>
+                        <li>D. Steevie.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>13. Jambore Nasional pertama pada masa Pramuka (setelah 1961) diselenggarakan pada tahun 1973 di...</strong>
+                    <ol class="options">
+                        <li>A. Cibubur, DKI Jakarta.</li>
+                        <li>B. Situ baru, DKI Jakarta.</li>
+                        <li>C. Sibolangit, Sumatera Utara.</li>
+                        <li>D. Pasar Minggu, Jakarta.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>14. Perkemahan pertama (1907) yang diselenggarakan di Pulau Brownsea berada di negara...</strong>
+                    <ol class="options">
+                        <li>A. Afrika Selatan.</li>
+                        <li>B. Kenya.</li>
+                        <li>C. Inggris.</li>
+                        <li>D. Kanada.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>15. Tanda Kecakapan Khusus (TKK) dengan bentuk Segi Lima menunjukkan tingkatan...</strong>
+                    <ol class="options">
+                        <li>A. Purwa.</li>
+                        <li>B. Madya.</li>
+                        <li>C. Utama.</li>
+                        <li>D. Pandega.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>16. Metode Kepramukaan yang menekankan pada penggunaan Barung, Regu, atau Sangga adalah...</strong>
+                    <ol class="options">
+                        <li>A. Pengamalan Kode Kehormatan Pramuka.</li>
+                        <li>B. Sistem tanda kecakapan.</li>
+                        <li>C. Sistem berkelompok.</li>
+                        <li>D. Kegiatan yang menantang dan meningkat.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>17. Benteng yang berlokasi di Maluku adalah...</strong>
+                    <ol class="options">
+                        <li>A. Benteng Surason.</li>
+                        <li>B. Benteng Bonjol.</li>
+                        <li>C. Benteng Duurstede.</li>
+                        <li>D. Benteng Jagaraga.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>18. Pada tahun 1908, Baden-Powell membentuk the Boys Scouts dan menulis buku...</strong>
+                    <ol class="options">
+                        <li>A. Aids To Scouting.</li>
+                        <li>B. The Jungle Book.</li>
+                        <li>C. Rovering To Success.</li>
+                        <li>D. Scouting For Boys.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>19. Fungsi Kepanduan yang menggambarkan tugas anggota dewasa yang memerlukan keikhlasan dan kerelaan adalah...</strong>
+                    <ol class="options">
+                        <li>A. Kegiatan menarik yang mengandung pendidikan.</li>
+                        <li>B. Suatu pengabdian bagi para anggota dewasa.</li>
+                        <li>C. Alat bagi masyarakat/negara untuk mencapai tujuannya.</li>
+                        <li>D. Wadah pembinaan dan pengembangan kaum muda.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>20. Istilah bahasa Inggris untuk Pandega Putri adalah...</strong>
+                    <ol class="options">
+                        <li>A. Girl Guide.</li>
+                        <li>B. Ranger Guide.</li>
+                        <li>C. Senior Ranger Scout.</li>
+                        <li>D. Rover Scout.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 3 (Soal 21 - 30)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>21. Kerajaan Islam Samudera Pasai terletak di pesisir utara Sumatra, kurang lebih di sekitar Kota Lhokseumawe dan...</strong>
+                    <ol class="options">
+                        <li>A. Aceh Besar.</li>
+                        <li>B. Aceh Utara.</li>
+                        <li>C. Banda Aceh.</li>
+                        <li>D. Meulaboh.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>22. Tanda Pengenal Gerakan Pramuka yang bertujuan menunjukkan kemampuan, keterampilan, dan keahlian seorang Pramuka disebut...</strong>
+                    <ol class="options">
+                        <li>A. Tanda Umum.</li>
+                        <li>B. Tanda Satuan.</li>
+                        <li>C. Tanda Jabatan.</li>
+                        <li>D. Tanda Kecakapan.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>23. Kelompok Pandu Putri Penegak (Ranger Guide) memiliki tingkatan yang setara dengan Pandu Putra...</strong>
+                    <ol class="options">
+                        <li>A. Cub Scout.</li>
+                        <li>B. Boy Scout.</li>
+                        <li>C. Rover Scout.</li>
+                        <li>D. Senior Rover Scout.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>24. Jamboree Dunia yang diselenggarakan di Volegenzang, Belanda pada tahun 1937, merupakan Jambore ke-...</strong>
+                    <ol class="options">
+                        <li>A. III.</li>
+                        <li>B. IV.</li>
+                        <li>C. V.</li>
+                        <li>D. VI.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>25. Istilah *Bantu* pada golongan Siaga mengkiaskan masa...</strong>
+                    <ol class="options">
+                        <li>A. Menyiagakan masyarakat.</li>
+                        <li>B. Mulai merangkai persatuan.</li>
+                        <li>C. Bantuan kepada para pemuda.</li>
+                        <li>D. Perwujudan kemandirian.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>26. Jamboree Nasional yang diselenggarakan di Baturaden, Banyumas, Jawa Tengah terjadi pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1996.</li>
+                        <li>B. 2001.</li>
+                        <li>C. 2006.</li>
+                        <li>D. 2011.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>27. Raja Zulu Dinuzulu yang sempat disebutkan dalam modul meninggal pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1889.</li>
+                        <li>B. 1900.</li>
+                        <li>C. 1913.</li>
+                        <li>D. 1920.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>28. Organisasi untuk Pandu Putri, World Association of Girl Guides and Girl Scout (WAGGGS), didirikan pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1908.</li>
+                        <li>B. 1910.</li>
+                        <li>C. 1920.</li>
+                        <li>D. 1924.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>29. Siapakah Presiden RI yang lahir di Parepare, Sulawesi Selatan?</strong>
+                    <ol class="options">
+                        <li>A. Dr. Ir. H. Soekarno.</li>
+                        <li>B. Jend. TNI. H.M. Soeharto.</li>
+                        <li>C. Prof. Dr. Ing. H. B. J. Habibie.</li>
+                        <li>D. Ir. H. Joko Widodo.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>30. Apa nama organisasi olahraga internasional untuk cabang Judo?</strong>
+                    <ol class="options">
+                        <li>A. ITTF.</li>
+                        <li>B. IVBF.</li>
+                        <li>C. IHF.</li>
+                        <li>D. IJF.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 4 (Soal 31 - 40)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>31. Metode Kepramukaan yang merupakan cerminan dari kegiatan di dunia nyata yang terus maju dan berkembang adalah...</strong>
+                    <ol class="options">
+                        <li>A. Sistem berkelompok.</li>
+                        <li>B. Kegiatan di alam terbuka.</li>
+                        <li>C. Kegiatan yang menantang dan meningkat.</li>
+                        <li>D. Kiasan dasar.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>32. Sebelum menjadi Biro Kepanduan Sedunia, kantor pusat Dewan Internasional pertama kali berada di...</strong>
+                    <ol class="options">
+                        <li>A. Jenewa, Swiss.</li>
+                        <li>B. Ottawa, Kanada.</li>
+                        <li>C. London, Inggris.</li>
+                        <li>D. Kopenhagen, Denmark.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>33. Maulana Yusuf, Sultan Banten yang bergelar Pangeran Pasareyan, memerintah pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1526-1552.</li>
+                        <li>B. 1552-1570.</li>
+                        <li>C. 1570-1585.</li>
+                        <li>D. 1585-1600.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>34. Organisasi yang didirikan oleh Daniel Carter Beard, seorang naturalis-illustrator, adalah...</strong>
+                    <ol class="options">
+                        <li>A. Woodcraft Indian.</li>
+                        <li>B. Sons of Daniel Boone.</li>
+                        <li>C. The Boys Scouts World Bureau.</li>
+                        <li>D. The Girl Guides.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>35. Jambore Dunia di Arrow Park, Inggris (1929) merupakan Jambore ke-...</strong>
+                    <ol class="options">
+                        <li>A. II.</li>
+                        <li>B. III.</li>
+                        <li>C. IV.</li>
+                        <li>D. V.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>36. Tanda Kecakapan Umum (TKU) golongan Penggalang memiliki tingkatan...</strong>
+                    <ol class="options">
+                        <li>A. Mula - Bantu - Tata.</li>
+                        <li>B. Ramu - Rakit - Terap.</li>
+                        <li>C. Bantara - Laksana.</li>
+                        <li>D. Purwa - Madya - Utama.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>37. Yang merupakan salah satu dari lima kelompok Tanda Pengenal Gerakan Pramuka adalah...</strong>
+                    <ol class="options">
+                        <li>A. Tanda Kwartir.</li>
+                        <li>B. Tanda Pelantikan.</li>
+                        <li>C. Tanda Kehormatan.</li>
+                        <li>D. Tanda Barung.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>38. Kiasan Dasar *Pembina* memiliki makna...</strong>
+                    <ol class="options">
+                        <li>A. Memandegani pembangunan.</li>
+                        <li>B. Membina Bangsa dan Negara.</li>
+                        <li>C. Pemimpin yang bisa diandalkan.</li>
+                        <li>D. Menyiagakan masyarakat.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>39. Sultan Zainal Abidin II, Sultan Samudera Pasai ke-5, wafat pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1267 M.</li>
+                        <li>B. 1438 M.</li>
+                        <li>C. 1526 M.</li>
+                        <li>D. 1570 M.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>40. Apa nama organisasi olahraga internasional untuk cabang Formula 1 Mobil?</strong>
+                    <ol class="options">
+                        <li>A. FIA.</li>
+                        <li>B. FOTA.</li>
+                        <li>C. UCI.</li>
+                        <li>D. FEI.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 5 (Soal 41 - 50)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>41. Menurut buku *Rovering To Success*, salah satu Karang-karang kehidupan yang harus dihindari adalah Karang...</strong>
+                    <ol class="options">
+                        <li>A. Karang kesetiaan.</li>
+                        <li>B. Karang wanita.</li>
+                        <li>C. Karang kejujuran.</li>
+                        <li>D. Karang pekerjaan.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>42. Jambore Dunia tidak diselenggarakan dari tahun 1939-1947 disebabkan oleh...</strong>
+                    <ol class="options">
+                        <li>A. Revolusi Iran.</li>
+                        <li>B. Krisis moneter global.</li>
+                        <li>C. Perang Dunia Ke II.</li>
+                        <li>D. Terjadinya wabah penyakit.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>43. Yang dimaksud dengan *Komunikasi* dalam menggerakkan orang lain adalah...</strong>
+                    <ol class="options">
+                        <li>A. Perintah atau petunjuk kerja yang jelas.</li>
+                        <li>B. Cara dan media menyampaikan pesan.</li>
+                        <li>C. Kemampuan untuk mempengaruhi orang lain.</li>
+                        <li>D. Kecakapan dalam mengatur organisasi.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>44. Siapakah Presiden RI yang menjabat setelah Sidang Istimewa MPR tahun 2001?</strong>
+                    <ol class="options">
+                        <li>A. KH. Abdurrahman Wahid.</li>
+                        <li>B. Prof. Dr. Ing. H. B. J. Habibie.</li>
+                        <li>C. Megawati Soekarnoputri.</li>
+                        <li>D. Jend. Susilo Bambang Yudhoyono.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>45. World Organization of the Scout Movement (WOSM) didirikan pada tahun 1920 dan memiliki misi untuk membantu membangun dunia yang lebih baik melalui sistem yang berdasarkan pada...</strong>
+                    <ol class="options">
+                        <li>A. Prinsip Dasar Kepramukaan dan Metode Kepramukaan.</li>
+                        <li>B. Janji dan Darma pandu.</li>
+                        <li>C. Kiasan Dasar dan Sistem Among.</li>
+                        <li>D. Sifat Kepanduan dan Tanda Kecakapan.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>46. Tanda Barung (siaga) dan Tanda Regu (penggalang) termasuk dalam kategori Tanda...</strong>
+                    <ol class="options">
+                        <li>A. Umum.</li>
+                        <li>B. Satuan.</li>
+                        <li>C. Jabatan.</li>
+                        <li>D. Kecakapan.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>47. Jambore Nasional tahun 1977 diselenggarakan di...</strong>
+                    <ol class="options">
+                        <li>A. Situ baru, DKI Jakarta.</li>
+                        <li>B. Sibolangit, Sumatera Utara.</li>
+                        <li>C. Cibubur, DKI Jakarta.</li>
+                        <li>D. Baturaden, Banyumas, Jawa Tengah.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>48. Pramuka golongan Penegak memiliki dua tingkatan, yaitu Penegak Bantara dan Penegak...</strong>
+                    <ol class="options">
+                        <li>A. Ramu.</li>
+                        <li>B. Rakit.</li>
+                        <li>C. Terap.</li>
+                        <li>D. Laksana.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>49. Maulana Hasanuddin, pendiri Kesultanan Banten, berkuasa pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1526-1552.</li>
+                        <li>B. 1552-1570.</li>
+                        <li>C. 1570-1585.</li>
+                        <li>D. 1585-1600.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>50. Prinsip Dasar Kepramukaan yang mencakup *sesama hidup dan alam seisinya* adalah Peduli terhadap...</strong>
+                    <ol class="options">
+                        <li>A. Diri pribadinya.</li>
+                        <li>B. Kode Kehormatan Pramuka.</li>
+                        <li>C. Bangsa dan tanah air.</li>
+                        <li>D. Tuhan Yang Maha Esa.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 6 (Soal 51 - 60)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>51. Jabatan seorang Pembina Satuan Karya Pramuka disebut...</strong>
+                    <ol class="options">
+                        <li>A. Instruktur.</li>
+                        <li>B. Pelatih.</li>
+                        <li>C. Pamong Saka.</li>
+                        <li>D. Andalan.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>52. Metode Kepramukaan yang merupakan salah satu dari delapan cara belajar progresif adalah...</strong>
+                    <ol class="options">
+                        <li>A. Menghafal sandi.</li>
+                        <li>B. Kegiatan di ruang tertutup.</li>
+                        <li>C. Sistem satuan terpisah untuk putera dan puteri.</li>
+                        <li>D. Membentuk pemimpin otoriter.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>53. Gerakan Pramuka berfungsi sebagai wadah untuk mencapai tujuan melalui pengabdian masyarakat dan orang tua, serta...</strong>
+                    <ol class="options">
+                        <li>A. Kegiatan sosial-politik.</li>
+                        <li>B. Permainan yang berorientasi pada pendidikan.</li>
+                        <li>C. Lomba internasional.</li>
+                        <li>D. Perekrutan militer.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>54. Siapakah Presiden RI yang menjabat pertama kali sejak era Reformasi dimulai yang menyelesaikan masa kepresidenan 5 tahun penuh dan terpilih kembali?</strong>
+                    <ol class="options">
+                        <li>A. Prof. Dr. Ing. H. B. J. Habibie.</li>
+                        <li>B. KH. Abdurrahman Wahid.</li>
+                        <li>C. Jend. Susilo Bambang Yudhoyono.</li>
+                        <li>D. Ir. H. Joko Widodo.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>55. Makam Raja Demak terletak di...</strong>
+                    <ol class="options">
+                        <li>A. Imogiri.</li>
+                        <li>B. Demak.</li>
+                        <li>C. Banten.</li>
+                        <li>D. Gresik.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>56. Saka yang bergerak di Bidang Kependudukan adalah...</strong>
+                    <ol class="options">
+                        <li>A. Saka Bakti Husada.</li>
+                        <li>B. Saka Wana Bakti.</li>
+                        <li>C. Saka Kencana.</li>
+                        <li>D. Saka Taruna Bumi.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>57. Kantor pusat Biro Kepanduan Sedunia (BKS) Puteri berkedudukan di kota...</strong>
+                    <ol class="options">
+                        <li>A. Jenewa, Swiss.</li>
+                        <li>B. London, Inggris.</li>
+                        <li>C. Ottawa, Kanada.</li>
+                        <li>D. New York, Amerika Serikat.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>58. Pertemuan Pramuka yang ditujukan untuk golongan Penegak dan Pandega selain Raimuna adalah...</strong>
+                    <ol class="options">
+                        <li>A. Pesta Siaga.</li>
+                        <li>B. Jambore.</li>
+                        <li>C. Gladian Pemimpin Sangga (Dian Pinsa).</li>
+                        <li>D. Lomba Tingkat.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>59. Sifat Kepanduan yang menyatakan bahwa kepramukaan diselenggarakan di masing-masing negara disesuaikan dengan kebutuhan adalah sifat...</strong>
+                    <ol class="options">
+                        <li>A. Internasional.</li>
+                        <li>B. Universal.</li>
+                        <li>C. Nasional.</li>
+                        <li>D. Sukarela.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>60. Berapa tahun sekali Jambore Dunia diselenggarakan, yang pada tahun 1920 pertama kali diadakan?</strong>
+                    <ol class="options">
+                        <li>A. Dua tahun sekali.</li>
+                        <li>B. Tiga tahun sekali.</li>
+                        <li>C. Empat tahun sekali.</li>
+                        <li>D. Lima tahun sekali.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 7 (Soal 61 - 70)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>61. Istilah *Terap* pada golongan Penggalang mengkiaskan masa...</strong>
+                    <ol class="options">
+                        <li>A. Awal mengumpulkan.</li>
+                        <li>B. Masa mulai merangkai.</li>
+                        <li>C. Masa perwujudan persatuan dan membangun.</li>
+                        <li>D. Masa menegakkan negara.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>62. Siapakah Presiden RI yang dikenal dengan panggilan "Mbak Mega"?</strong>
+                    <ol class="options">
+                        <li>A. Hj. Dyah Permata Megawati Setyawati Soekarnoputri.</li>
+                        <li>B. Prof. Dr. Ing. H. B. J. Habibie.</li>
+                        <li>C. Jend. Susilo Bambang Yudhoyono.</li>
+                        <li>D. KH. Abdurrahman Wahid.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>63. Kode Kehormatan Pramuka Janji (Satya) dibagi menjadi...</strong>
+                    <ol class="options">
+                        <li>A. Trisatya dan Dwi Darma.</li>
+                        <li>B. Dwisatya dan Trisatya.</li>
+                        <li>C. Trisatya dan Dasadarma.</li>
+                        <li>D. Dwi Darma dan Dasadarma.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>64. Sultan Samudera Pasai, Malik Al-Salih, adalah keturunan dari Suku Imam Empat yang berasal dari...</strong>
+                    <ol class="options">
+                        <li>A. Melayu.</li>
+                        <li>B. Mon Khmer (Champa).</li>
+                        <li>C. Parsi.</li>
+                        <li>D. India.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>65. Jamboree Nasional tahun 2011 diselenggarakan di...</strong>
+                    <ol class="options">
+                        <li>A. Cibubur, DKI Jakarta.</li>
+                        <li>B. Jatinangor, Jawa Barat.</li>
+                        <li>C. Baturaden, Jawa Tengah.</li>
+                        <li>D. Teluk Gelam, Sumatera Selatan.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>66. Di mana Makam Sunan Giri berada?</strong>
+                    <ol class="options">
+                        <li>A. Demak.</li>
+                        <li>B. Surabaya.</li>
+                        <li>C. Gresik.</li>
+                        <li>D. Imogiri.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>67. Yang merupakan salah satu contoh dari Tanda Umum (SK Kwarnas No. 059 Tahun 1982) adalah...</strong>
+                    <ol class="options">
+                        <li>A. Tanda Barung.</li>
+                        <li>B. Tanda Pelantikan.</li>
+                        <li>C. Tanda Pemimpin Regu.</li>
+                        <li>D. Tanda Kecakapan Khusus.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>68. Sikap seorang pemimpin yang ditunjukkan dengan kalimat "Di depan memberi teladan" adalah...</strong>
+                    <ol class="options">
+                        <li>A. Tut Wuri Handayani.</li>
+                        <li>B. Ing Madya Mangun Karso.</li>
+                        <li>C. Ing Ngarso Sung Tulodo.</li>
+                        <li>D. Among.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>69. Baden-Powell meninggalkan dinas ketentaraan pada tahun 1910 dan memutuskan untuk menikah pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1908.</li>
+                        <li>B. 1912.</li>
+                        <li>C. 1916.</li>
+                        <li>D. 1920.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>70. Apa nama organisasi olahraga internasional untuk cabang Formula 1 Mobil?</strong>
+                    <ol class="options">
+                        <li>A. FIA.</li>
+                        <li>B. FOTA.</li>
+                        <li>C. UCI.</li>
+                        <li>D. IHF.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 8 (Soal 71 - 80)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>71. Baden-Powell mendapat julukan IMPEESA setelah memimpin pertahanan di kota Mafeking melawan pengepungan bangsa Boer selama kurang lebih...</strong>
+                    <ol class="options">
+                        <li>A. 100 hari.</li>
+                        <li>B. 217 hari.</li>
+                        <li>C. 365 hari.</li>
+                        <li>D. 500 hari.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>72. Perhatikan Pertemuan Pramuka: 1. Kanira, 2. Muspanitera, 3. Perpanitera. Pertemuan ini ditujukan untuk golongan...</strong>
+                    <ol class="options">
+                        <li>A. Siaga.</li>
+                        <li>B. Penggalang.</li>
+                        <li>C. Penegak dan Pandega.</li>
+                        <li>D. Pembina.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>73. Lambang Gerakan Pramuka ditetapkan dengan SK Kwarnas bernomor 06/KN/72 tahun 1972. SK Kwarnas mana yang mengatur Tanda Kecakapan?</strong>
+                    <ol class="options">
+                        <li>A. SK Kwarnas No. 059 Tahun 1982.</li>
+                        <li>B. SK Kwarnas No. 055 Tahun 1982.</li>
+                        <li>C. SK Kwarnas No. 088/KN/74 Tahun 1974.</li>
+                        <li>D. SK Kwarnas No. 134/KN/76 Tahun 1976.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>74. Presiden RI ke-7 Ir. H. Joko Widodo lahir di Surakarta, Jawa Tengah, pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1949.</li>
+                        <li>B. 1961.</li>
+                        <li>C. 1964.</li>
+                        <li>D. 1970.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>75. Organisasi yang merupakan gerakan internasional yang bertujuan untuk meningkatkan karakter anak-anak dan remaja adalah...</strong>
+                    <ol class="options">
+                        <li>A. Girl Scouts.</li>
+                        <li>B. Sons of Daniel Boone.</li>
+                        <li>C. Boy Scouts.</li>
+                        <li>D. Woodcraft Indian.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>76. Yang dimaksud dengan *Instruksi* dalam menggerakkan orang lain adalah...</strong>
+                    <ol class="options">
+                        <li>A. Kemampuan untuk mempengaruhi orang lain.</li>
+                        <li>B. Cara dan media menyampaikan pesan.</li>
+                        <li>C. Perintah atau petunjuk kerja yang jelas, tegas, dan terarah.</li>
+                        <li>D. Proses pengawasan kinerja anggota.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>77. Di manakah makam Raja Banten berada?</strong>
+                    <ol class="options">
+                        <li>A. Demak.</li>
+                        <li>B. Imogiri.</li>
+                        <li>C. Banten.</li>
+                        <li>D. Surabaya.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>78. Jambore Dunia ke-IX (1957) diselenggarakan di...</strong>
+                    <ol class="options">
+                        <li>A. Nouveaux, Kanada.</li>
+                        <li>B. Sutton Park.</li>
+                        <li>C. Makiling, Filipina.</li>
+                        <li>D. Maraton, Yunani.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>79. Peristiwa yang menjiwai Gerakan Kepanduan Nasional adalah berdirinya Boedi Oetomo (20 Mei 1908) dan...</strong>
+                    <ol class="options">
+                        <li>A. Proklamasi 17 Agustus 1945.</li>
+                        <li>B. Kunjungan Baden-Powell 1934.</li>
+                        <li>C. Sumpah Pemuda 28 Oktober 1928.</li>
+                        <li>D. Dwi Satya dan Dwi Darma.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>80. Metode Kepramukaan mana yang erat kaitannya dengan *Kiasan Dasar*?</strong>
+                    <ol class="options">
+                        <li>A. Belajar sambil melakukan.</li>
+                        <li>B. Sistem tanda kecakapan.</li>
+                        <li>C. Kegiatan di alam terbuka.</li>
+                        <li>D. Kiasan dasar.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 9 (Soal 81 - 90)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>81. Pembina Satuan Karya Pramuka (SAKA) dibantu oleh...</strong>
+                    <ol class="options">
+                        <li>A. Andalan.</li>
+                        <li>B. Pelatih.</li>
+                        <li>C. Instruktur.</li>
+                        <li>D. Dewan Kerja.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>82. Jamboree Nasional tahun 2006 diselenggarakan di...</strong>
+                    <ol class="options">
+                        <li>A. Baturaden, Jawa Tengah.</li>
+                        <li>B. Teluk Gelam, Sumatera Selatan.</li>
+                        <li>C. Jatinangor, Sumedang, Jawa Barat.</li>
+                        <li>D. Cibubur, DKI Jakarta.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>83. Saka yang bergerak di Bidang Belanegara adalah...</strong>
+                    <ol class="options">
+                        <li>A. Saka Bhayangkara.</li>
+                        <li>B. Saka Dirgantara.</li>
+                        <li>C. Saka Wirakartika.</li>
+                        <li>D. Saka Taruna Bumi.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>84. Perkemahan pertama (1907) diselenggarakan di Pulau Brownsea, sedangkan tempat berlatih yang diberikan oleh William F. DeBois Mc. Laren bernama...</strong>
+                    <ol class="options">
+                        <li>A. Olimpia.</li>
+                        <li>B. Mafeking.</li>
+                        <li>C. Gilwell Park.</li>
+                        <li>D. Nyeri, Kenya.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>85. Organisasi yang merupakan salah satu inspirasi Boy Scouts, Woodcraft Indian, dipelopori oleh...</strong>
+                    <ol class="options">
+                        <li>A. Daniel Carter Beard.</li>
+                        <li>B. Ernest Thompson Seton.</li>
+                        <li>C. Robert Stephenson.</li>
+                        <li>D. William T. Smyth.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>86. Siapakah Presiden RI yang berasal dari Traviata, Arjosari, Pacitan, Jawa Timur?</strong>
+                    <ol class="options">
+                        <li>A. Dr. Ir. H. Soekarno.</li>
+                        <li>B. Jend. TNI. H.M. Soeharto.</li>
+                        <li>C. Jend. Susilo Bambang Yudhoyono.</li>
+                        <li>D. Ir. H. Joko Widodo.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>87. Istilah *Siaga* dalam bahasa Inggris untuk Pandu Putri adalah...</strong>
+                    <ol class="options">
+                        <li>A. Girl Guide.</li>
+                        <li>B. Brownie Guide.</li>
+                        <li>C. Ranger Guide.</li>
+                        <li>D. Cub Scout.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>88. Tanda Kecakapan Umum (TKU) golongan Siaga memiliki tingkatan *Mula, Bantu, Tata*. Tingkatan kiasan pada Penggalang adalah...</strong>
+                    <ol class="options">
+                        <li>A. Bantara, Laksana.</li>
+                        <li>B. Purwa, Madya, Utama.</li>
+                        <li>C. Ramu, Rakit, Terap.</li>
+                        <li>D. Ramu, Bantu, Laksana.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>89. Apa nama organisasi olahraga internasional untuk cabang Aerobik?</strong>
+                    <ol class="options">
+                        <li>A. IJF.</li>
+                        <li>B. IAF.</li>
+                        <li>C. IVBF.</li>
+                        <li>D. FEI.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>90. Pemimpin yang bertanggung jawab kepada Tuhan Yang Maha Esa merupakan kewajiban yang tertinggi dalam pembinaan kepemimpinan Pramuka, yang merupakan kewajiban ke-...</strong>
+                    <ol class="options">
+                        <li>A. 1.</li>
+                        <li>B. 3.</li>
+                        <li>C. 5.</li>
+                        <li>D. 6.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 10 (Soal 91 - 100)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>91. Perhatikan 10 TKK Wajib: TKK Berkemah, TKK Juru masak, TKK Penabung, TKK Pengamat, TKK Pengatur Ruangan/Rumah. Manakah yang *bukan* merupakan 10 TKK Wajib?</strong>
+                    <ol class="options">
+                        <li>A. TKK Gerak Jalan.</li>
+                        <li>B. TKK Juru Kebun.</li>
+                        <li>C. TKK Juru Bahasa.</li>
+                        <li>D. TKK PPPK.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>92. Gerakan Pramuka menjamin kemerdekaan dalam beragama, yang merupakan salah satu Sifat Kepramukaan berdasarkan...</strong>
+                    <ol class="options">
+                        <li>A. Resolusi Konferensi Kepramukaan Sedunia.</li>
+                        <li>B. Prinsip Dasar Kepramukaan.</li>
+                        <li>C. AD&ART.</li>
+                        <li>D. Metode Kepramukaan.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>93. Jamboree Dunia ke-XIII diselenggarakan di Asagiri, negara...</strong>
+                    <ol class="options">
+                        <li>A. Korea Selatan.</li>
+                        <li>B. Cina.</li>
+                        <li>C. Jepang.</li>
+                        <li>D. Filipina.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>94. Istilah *Brownie Scout* dalam bahasa Inggris diperuntukkan bagi...</strong>
+                    <ol class="options">
+                        <li>A. Siaga Putra.</li>
+                        <li>B. Siaga Putri.</li>
+                        <li>C. Penggalang Putra.</li>
+                        <li>D. Penggalang Putri.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>95. Siapakah Presiden RI yang memimpin Indonesia dari tahun 1999-2001?</strong>
+                    <ol class="options">
+                        <li>A. Prof. Dr. Ing. H. B. J. Habibie.</li>
+                        <li>B. Megawati Soekarnoputri.</li>
+                        <li>C. KH. Abdurrahman Wahid.</li>
+                        <li>D. Jend. Susilo Bambang Yudhoyono.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>96. Pusat Kerajaan Kutai Martadipura terletak di hulu Sungai Mahakam, Provinsi...</strong>
+                    <ol class="options">
+                        <li>A. Kalimantan Barat.</li>
+                        <li>B. Kalimantan Tengah.</li>
+                        <li>C. Kalimantan Timur.</li>
+                        <li>D. Kalimantan Utara.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>97. Organisasi kepanduan di Malaysia disebut...</strong>
+                    <ol class="options">
+                        <li>A. The Singapore Scout Association.</li>
+                        <li>B. Persekutuan Pengakap Malaysia.</li>
+                        <li>C. Kapatiran Scouting Philifinas.</li>
+                        <li>D. The Bharat Scout And Guides.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>98. Yang merupakan contoh dari Tanda Kehormatan adalah...</strong>
+                    <ol class="options">
+                        <li>A. Tanda Pelantikan.</li>
+                        <li>B. Tanda Pramuka Garuda.</li>
+                        <li>C. Bintang Tahunan.</li>
+                        <li>D. Tanda Kecakapan Umum.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>99. Jambore Nasional tahun 1986, 1991, dan 1996 diselenggarakan di lokasi yang sama, yaitu...</strong>
+                    <ol class="options">
+                        <li>A. Situ baru, DKI Jakarta.</li>
+                        <li>B. Cibubur, DKI Jakarta.</li>
+                        <li>C. Baturaden, Jawa Tengah.</li>
+                        <li>D. Teluk Gelam, Sumatera Selatan.</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>100. Kapan Ayah Baden-Powell, Prof. Domine, meninggal dunia?</strong>
+                    <ol class="options">
+                        <li>A. 22 Februari 1857.</li>
+                        <li>B. 11 Juni 1860.</li>
+                        <li>C. 13 Oktober 1899.</li>
+                        <li>D. 18 Mei 1900.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Modul Scout Intelligent SMP/MTs - LOGIKA 7</div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="foot">
+      Gunakan tombol <b>Jeda/Putar</b> untuk kontrol otomatis. Tekan <kbd>←</kbd>/<kbd>→</kbd> untuk pindah slide. <span id="footHint"></span>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Slideshow logic ======
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    let duration = 120; // detik
+    let startTs = null;
+    let rafId = null;
+    let playing = true;
+    let loop = true;
+
+    const progressEl = document.getElementById('progress');
+    const countdownEl = document.getElementById('countdown');
+    const statusText = document.getElementById('statusText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const slideSelect = document.getElementById('slideSelect');
+    const durationInput = document.getElementById('durationInput');
+    const resetTimerBtn = document.getElementById('resetTimerBtn');
+    const loopToggle = document.getElementById('loopToggle');
+
+    // Populate slide selector
+    slides.forEach((_, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `Slide ${i+1}`;
+      slideSelect.appendChild(opt);
+    });
+
+    function showSlide(index, {resetTimer=true} = {}){
+      if(index < 0) index = 0;
+      if(index >= slides.length) index = slides.length - 1;
+      slides.forEach((el,i)=> el.classList.toggle('active', i===index));
+      current = index;
+      statusText.textContent = `Slide ${index+1}/${slides.length}`;
+      slideSelect.value = String(index);
+      if(resetTimer){
+        startTs = performance.now();
+      }
+      updateButtons();
+    }
+
+    function updateButtons(){
+      prevBtn.disabled = (current===0 && !loop);
+      nextBtn.disabled = (current===slides.length-1 && !loop);
+      playPauseBtn.textContent = playing ? '⏸ Jeda' : '▶️ Putar';
+    }
+
+    function formatTime(sec){
+      sec = Math.max(0, Math.ceil(sec));
+      const m = String(Math.floor(sec/60)).padStart(2,'0');
+      const s = String(sec%60).padStart(2,'0');
+      return `${m}:${s}`;
+    }
+
+    function tick(now){
+      if(!startTs) startTs = now;
+      const elapsed = (now - startTs)/1000;
+      const remain = duration - elapsed;
+      const pct = Math.min(100, Math.max(0, (elapsed/duration)*100));
+      progressEl.style.width = pct + '%';
+      countdownEl.textContent = formatTime(remain);
+
+      if(playing){
+        if(remain <= 0){
+          // advance
+          let nextIndex = current + 1;
+          if(nextIndex >= slides.length){
+            if(loop){ nextIndex = 0; }
+            else { playing = false; updateButtons(); cancelAnimationFrame(rafId); return; }
+          }
+          showSlide(nextIndex, {resetTimer:true});
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    // Controls
+    prevBtn.addEventListener('click', ()=>{
+      const prevIndex = current-1 < 0 ? (loop? slides.length-1 : 0) : current-1;
+      showSlide(prevIndex);
+    });
+    nextBtn.addEventListener('click', ()=>{
+      const nextIndex = current+1 >= slides.length ? (loop? 0 : slides.length-1) : current+1;
+      showSlide(nextIndex);
+    });
+    playPauseBtn.addEventListener('click', ()=>{
+      playing = !playing;
+      updateButtons();
+      if(playing){ startTs = performance.now(); tick(startTs); }
+      else { cancelAnimationFrame(rafId); }
+    });
+    slideSelect.addEventListener('change', (e)=>{
+      showSlide(parseInt(e.target.value,10));
+    });
+    durationInput.addEventListener('input', ()=>{
+      const v = Math.max(10, parseInt(durationInput.value||'120',10));
+      duration = v;
+      startTs = performance.now();
+    });
+    resetTimerBtn.addEventListener('click', ()=>{ startTs = performance.now(); });
+    loopToggle.addEventListener('change', ()=>{ loop = loopToggle.checked; updateButtons(); });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') { nextBtn.click(); }
+      if(e.key === 'ArrowLeft')  { prevBtn.click(); }
+      if(e.key === ' ') { e.preventDefault(); playPauseBtn.click(); }
+    });
+
+    // Init
+    showSlide(0);
+    startTs = performance.now();
+    tick(startTs);
+  </script>
+</body>
+</html>
